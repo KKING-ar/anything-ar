@@ -269,6 +269,14 @@ function sync(e){
 <!-- End of headEnd -->
 <!-- Global site tag (gtag.js) - Google Analytics -->
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-BG3MR7QK57"></script>
+<script>
+(function () {
+  var title = document.title, path = location.pathname;
+  new MutationObserver(function () {
+    if (location.pathname === path && document.title !== title) document.title = title;
+  }).observe(document.head, { childList: true, subtree: true, characterData: true });
+})();
+</script>
 </head>
 <body>
 <script async="" data-fid="d384d27dd3fb41f2af60ec92ec1d203f351073e0db1f4ed0dd3ecabdfb6233f5" data-no-nt="" src="https://events.framer.com/script?v=2"></script>
